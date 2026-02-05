@@ -1,0 +1,411 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAYEESH A K | CYBER SECURITY EXPERT</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-purple: #7000ff;
+            --bg-dark: #050505;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e0e0e0;
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* 3D Canvas Background */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            filter: brightness(0.6);
+        }
+
+        /* Glassmorphism Classes */
+        .glass-card {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 242, 255, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        /* Glitch Animation */
+        .glitch {
+            position: relative;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: none; opacity: 1; }
+            7% { transform: skew(-0.5deg, -0.9deg); opacity: 0.75; }
+            10% { transform: none; opacity: 1; }
+            27% { transform: none; opacity: 1; }
+            30% { transform: skew(0.8deg, -0.1deg); opacity: 0.75; }
+            35% { transform: none; opacity: 1; }
+            100% { transform: none; opacity: 1; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 10px; }
+
+        /* Navigation */
+        nav {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Reveal on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .cyber-btn {
+            position: relative;
+            padding: 12px 24px;
+            background: transparent;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            font-weight: bold;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .cyber-btn:hover {
+            background: var(--neon-blue);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        .section-tag {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 flex justify-between items-center px-8 py-4">
+        <div class="text-2xl font-bold tracking-tighter text-white">
+            SAYEESH<span class="text-cyan-400">.</span>AK
+        </div>
+        <div class="hidden md:flex space-x-8 mono text-xs">
+            <a href="#home" class="hover:text-cyan-400 transition">01//HOME</a>
+            <a href="#about" class="hover:text-cyan-400 transition">02//INTEL</a>
+            <a href="#skills" class="hover:text-cyan-400 transition">03//ARSENAL</a>
+            <a href="#projects" class="hover:text-cyan-400 transition">04//OPS</a>
+            <a href="#contact" class="hover:text-cyan-400 transition">05//COMMS</a>
+        </div>
+    </nav>
+
+    <!-- 01: HOME -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6">
+        <div class="text-center max-w-4xl z-10">
+            <span class="section-tag mono mb-4 block" style="animation: fadeInUp 1s forwards">System: Online</span>
+            <h1 class="text-6xl md:text-8xl font-black mb-6 glitch text-white uppercase tracking-tighter">
+                Sayeesh A K
+            </h1>
+            <p class="text-xl md:text-2xl mono text-cyan-400 mb-8 max-w-2xl mx-auto opacity-0" style="animation: fadeInUp 1s 0.3s forwards">
+                > Cyber Security Specialist <br>
+                > Threat Intelligence & Defense
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center opacity-0" style="animation: fadeInUp 1s 0.6s forwards">
+                <a href="#projects" class="cyber-btn mono">VIEW OPERATIONS</a>
+                <a href="#contact" class="px-8 py-3 text-white border border-white/20 hover:border-white transition mono">CONTACT_SECURE</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02: ABOUT -->
+    <section id="about" class="min-h-screen flex items-center py-20 px-6">
+        <div class="max-w-6xl mx-auto w-full reveal">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="glass-card p-10 rounded-2xl">
+                    <span class="section-tag mb-2 block">02 // Identity</span>
+                    <h2 class="text-4xl font-bold mb-6 text-white">Intelligence Profile</h2>
+                    <p class="text-lg leading-relaxed text-gray-400 mb-6">
+                        I am a Cybersecurity Expert dedicated to fortifying digital landscapes. With a focus on <span class="text-cyan-400">Ethical Hacking</span> and <span class="text-cyan-400">Infrastructure Security</span>, I specialize in identifying system vulnerabilities before they become liabilities.
+                    </p>
+                    <p class="text-gray-400">
+                        My philosophy is simple: The best defense is a proactive, intelligence-driven strategy. I bridge the gap between technical complexity and business resilience.
+                    </p>
+                </div>
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-cyan-500 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
+                    <div class="relative bg-black p-8 rounded-lg border border-white/10">
+                        <div class="mono text-sm space-y-4">
+                            <div class="flex justify-between border-b border-white/10 pb-2">
+                                <span class="text-gray-500">USER_LEVEL:</span>
+                                <span class="text-cyan-400">Administrator</span>
+                            </div>
+                            <div class="flex justify-between border-b border-white/10 pb-2">
+                                <span class="text-gray-500">SPECIALIZATION:</span>
+                                <span class="text-cyan-400">Security Research</span>
+                            </div>
+                            <div class="flex justify-between border-b border-white/10 pb-2">
+                                <span class="text-gray-500">LOCATION:</span>
+                                <span class="text-cyan-400">Remote / Global</span>
+                            </div>
+                            <div class="flex justify-between border-b border-white/10 pb-2">
+                                <span class="text-gray-500">ACTIVE_REACH:</span>
+                                <span class="text-cyan-400">Tier 1 Nodes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03: SKILLS -->
+    <section id="skills" class="min-h-screen flex items-center py-20 px-6">
+        <div class="max-w-6xl mx-auto w-full reveal">
+            <div class="text-center mb-16">
+                <span class="section-tag mb-2 block">03 // Capabilities</span>
+                <h2 class="text-4xl font-bold text-white uppercase tracking-widest">Technical Arsenal</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Offensive -->
+                <div class="glass-card p-8 rounded-xl border-t-4 border-t-red-500">
+                    <h3 class="text-xl font-bold mb-6 text-red-500 mono">OFFENSIVE_SECURITY</h3>
+                    <ul class="space-y-3 mono text-sm text-gray-300">
+                        <li>[+] Penetration Testing</li>
+                        <li>[+] Web App Exploitation</li>
+                        <li>[+] Social Engineering</li>
+                        <li>[+] Vulnerability Research</li>
+                    </ul>
+                </div>
+                <!-- Defensive -->
+                <div class="glass-card p-8 rounded-xl border-t-4 border-t-cyan-500">
+                    <h3 class="text-xl font-bold mb-6 text-cyan-500 mono">DEFENSIVE_STRATEGY</h3>
+                    <ul class="space-y-3 mono text-sm text-gray-300">
+                        <li>[+] SIEM Implementation</li>
+                        <li>[+] Incident Response</li>
+                        <li>[+] Malware Analysis</li>
+                        <li>[+] Network Hardening</li>
+                    </ul>
+                </div>
+                <!-- Core -->
+                <div class="glass-card p-8 rounded-xl border-t-4 border-t-purple-500">
+                    <h3 class="text-xl font-bold mb-6 text-purple-500 mono">CORE_INFRA</h3>
+                    <ul class="space-y-3 mono text-sm text-gray-300">
+                        <li>[+] Linux Forensics</li>
+                        <li>[+] Cloud Security (AWS/GCP)</li>
+                        <li>[+] Docker/K8s Security</li>
+                        <li>[+] Python Automation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04: PROJECTS -->
+    <section id="projects" class="min-h-screen flex items-center py-20 px-6">
+        <div class="max-w-6xl mx-auto w-full reveal">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+                <div>
+                    <span class="section-tag mb-2 block">04 // Deployments</span>
+                    <h2 class="text-4xl font-bold text-white">Active Operations</h2>
+                </div>
+                <div class="text-gray-500 mono text-xs">LOGGED_PROJECTS: 004</div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="glass-card group relative p-1 overflow-hidden rounded-2xl">
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white group-hover:text-cyan-400 transition">ShadowScan IDS</h3>
+                            <span class="bg-cyan-500/10 text-cyan-500 text-[10px] px-2 py-1 rounded mono">DEFENSIVE</span>
+                        </div>
+                        <p class="text-gray-400 mb-6">A real-time intrusion detection system built with Python and Elastic Stack to monitor network anomalies.</p>
+                        <div class="flex gap-4 text-xs mono text-gray-500">
+                            <span>#PYTHON</span><span>#SIEM</span><span>#ELK</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="glass-card group relative p-1 overflow-hidden rounded-2xl">
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white group-hover:text-cyan-400 transition">VulnTrack API</h3>
+                            <span class="bg-red-500/10 text-red-500 text-[10px] px-2 py-1 rounded mono">OFFENSIVE</span>
+                        </div>
+                        <p class="text-gray-400 mb-6">Automated vulnerability scanner for RESTful APIs, identifying broken authentication and injection flaws.</p>
+                        <div class="flex gap-4 text-xs mono text-gray-500">
+                            <span>#OWASP</span><span>#GO</span><span>#SECURITY</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05: CONTACT -->
+    <section id="contact" class="min-h-screen flex items-center py-20 px-6">
+        <div class="max-w-4xl mx-auto w-full text-center reveal">
+            <span class="section-tag mb-4 block">05 // Secure Connection</span>
+            <h2 class="text-5xl font-black text-white mb-8 tracking-tighter">ESTABLISH COMMS</h2>
+            <div class="glass-card p-12 rounded-3xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 mono text-[10px] text-cyan-500/30">ENCRYPTION: AES-256</div>
+                <p class="text-xl text-gray-300 mb-10">Available for consulting, incident response, or secure infrastructure architecture.</p>
+                <div class="flex flex-wrap justify-center gap-8">
+                    <a href="mailto:contact@sayeesh.ak" class="text-cyan-400 text-2xl font-bold hover:scale-110 transition">EMAIL_LINK</a>
+                    <a href="#" class="text-white text-2xl font-bold hover:text-cyan-400 transition">LINKEDIN_INTEL</a>
+                    <a href="#" class="text-white text-2xl font-bold hover:text-cyan-400 transition">GITHUB_SOURCE</a>
+                </div>
+            </div>
+            <footer class="mt-20 mono text-xs text-gray-600">
+                &copy; 2024 SAYEESH A K // ALL SYSTEMS SECURE
+            </footer>
+        </div>
+    </section>
+
+    <script>
+        // --- 3D Background Logic ---
+        let scene, camera, renderer, cube, grid;
+
+        function init3D() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+            // Grid Floor
+            const size = 100;
+            const divisions = 40;
+            grid = new THREE.GridHelper(size, divisions, 0x00f2ff, 0x002233);
+            grid.position.y = -5;
+            scene.add(grid);
+
+            // Floating Core (Icosahedron)
+            const geometry = new THREE.IcosahedronGeometry(2, 0);
+            const material = new THREE.MeshBasicMaterial({ 
+                color: 0x00f2ff, 
+                wireframe: true,
+                transparent: true,
+                opacity: 0.4
+            });
+            cube = new THREE.Mesh(geometry, material);
+            scene.add(cube);
+
+            // Particles
+            const particlesGeom = new THREE.BufferGeometry();
+            const count = 1000;
+            const pos = new Float32Array(count * 3);
+            for(let i=0; i<count*3; i++) pos[i] = (Math.random() - 0.5) * 100;
+            particlesGeom.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+            const particlesMat = new THREE.PointsMaterial({ color: 0x00f2ff, size: 0.1 });
+            const points = new THREE.Points(particlesGeom, particlesMat);
+            scene.add(points);
+
+            camera.position.z = 15;
+            camera.position.y = 2;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Subtle movement
+            cube.rotation.x += 0.005;
+            cube.rotation.y += 0.005;
+            
+            grid.position.z += 0.05;
+            if (grid.position.z > 2.5) grid.position.z = 0;
+
+            // Camera reacts to scroll
+            const scrollPercent = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+            camera.position.y = 2 + (scrollPercent * 5);
+            camera.rotation.x = -0.1 - (scrollPercent * 0.5);
+
+            renderer.render(scene, camera);
+        }
+
+        // --- Intersection Observer for Scroll Animations ---
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- Event Listeners ---
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Initialize everything
+        window.onload = () => {
+            init3D();
+            animate();
+        };
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mouse Move Interaction
+        window.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) - 0.5;
+            const y = (e.clientY / window.innerHeight) - 0.5;
+            if(cube) {
+                cube.position.x = x * 2;
+                cube.position.y = -y * 2;
+            }
+        });
+
+    </script>
+
+    <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</body>
+</html>
